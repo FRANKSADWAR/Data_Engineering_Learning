@@ -9,7 +9,7 @@ supports downstream applications such as analytics and machine learning.
 ## Data Engineering Life Cycle 
 The data engineering lifecycle involves stages that turn raw data into useful end products ready for consumption by end users.
 
-    ![Data Engineering Lifecycle](images/data_engineering_lifecycle.png)
+![Data Engineering Lifecycle](images/data_engineering_lifecycle.png)
 
 - Generation of data (from source systems)
 - Storage [ Ingestion, Transformation, Serving]
