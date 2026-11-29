@@ -10,7 +10,7 @@ supports downstream applications such as analytics and machine learning.
 The data engineering lifecycle involves stages that turn raw data into useful end products ready for consumption by end users.
 
     ![Data Engineering Lifecycle](images/data_engineering_lifecycle.png)
-    
+
 - Generation of data (from source systems)
 - Storage [ Ingestion, Transformation, Serving]
 
@@ -32,3 +32,17 @@ The V's of Big Data:
 - Value: is the ability and need to turn data into value
 
 ## Layers and architecture of a data platform
+1. Data Ingestion / collection layers
+2. Data storage and integration layer
+3. Data Processing Layer
+4. Analysis and user interface Layer: Data visualization tools
+5. Data Pipeline layer
+
+## Data Governance & Compliance
+- Data governance in data engineerng ensures that pipelines produce secure, trustworthy, traceable and legally compliant data 
+  through proper ownership, quality controls, metadata management and access policies.
+
+- Without governance, there is riks of data chaos, security risks, legal vilocations or unreliable analytics.
+
+- Data governance is a collection of principles, practices and processes to maintain security, privacy and integrity of data 
+through it's lifecycle.
