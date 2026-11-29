@@ -38,3 +38,11 @@ It works only with the GROUP BY clause.
      FROM authors GROUP BY country
      HAVING COUNT(country) > 4
      
+     SELECT
+	     DEP_ID,
+          COUNT(*) AS NUM_EMPLOYEES,
+          ROUND(AVG(SALARY),2) AS AVG_SALARY
+     FROM EMPLOYEES
+     GROUP BY DEP_ID
+     HAVING COUNT(*) < 4
+     ORDER BY AVG_SALARY DESC;
