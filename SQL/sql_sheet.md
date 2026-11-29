@@ -31,3 +31,10 @@ Use ORDER BY clause followed by ASC or DESC. By default ASC is used.
 Use HAVING clause. Having is used whenever we want to filter for grouped data.
 It works only with the GROUP BY clause.
 
+     ```
+     SELECT 
+          country, 
+          COUNT(country) AS country_count
+     FROM authors GROUP BY country
+     HAVING COUNT(country) > 4
+     ```
