@@ -57,5 +57,14 @@ These are functions that come with the databases by default. Different databases
 - Date functions: 
      - **MySQL - MONTH(), YEAR(), DAY(), DAYOFMONTH(), DAYOFWEEK(), DAYOFYEAR(), WEEK(), MINUTE(), SECOND()**
      - **PostgreSQL - DATEPART('hour', column_name)**
-     - Date functions can also be used in arithmetic   i.e ```SELECT DATE_ADD(rescue_date, INTERVAL 3 DAY) FROM pet_rescue;```      
+     - Date functions can also be used in arithmetic   i.e ```SELECT DATE_ADD(rescue_date, INTERVAL 3 DAY) FROM pet_rescue;```   
+     - Special registers such as **CURRENT_DATE** and **CURRENT_TIME** also exist.   
 - Window Functions
+
+### Sub-queries
+Is basically a query inside another query.
+
+There are several use cases for sub-queries such as: 
+- Filtering in where clauses using aggregate functions
+- Substitute a column
+- Derived tables or table expressions
