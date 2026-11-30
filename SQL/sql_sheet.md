@@ -46,3 +46,16 @@ It works only with the GROUP BY clause.
      GROUP BY DEP_ID
      HAVING COUNT(*) < 4
      ORDER BY AVG_SALARY DESC;
+
+
+### In-built functions
+These are functions that come with the databases by default. Different databases have different ways of dealing with specific functions i.e date functions, string functions may differ depending on the DBMS being used.
+
+- Aggregate functions: MIN(), MAX(), AVG()
+- Scalar functions: ROUND()
+- Strings functions: UCASE(), LCASE(), LENGTH()
+- Date functions: 
+     - **MySQL - MONTH(), YEAR(), DAY(), DAYOFMONTH(), DAYOFWEEK(), DAYOFYEAR(), WEEK(), MINUTE(), SECOND()**
+     - **PostgreSQL - DATEPART('hour', column_name)**
+     - Date functions can also be used in arithmetic   i.e ```SELECT DATE_ADD(rescue_date, INTERVAL 3 DAY) FROM pet_rescue;```      
+- Window Functions
