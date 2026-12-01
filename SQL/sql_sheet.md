@@ -88,3 +88,22 @@ There are several use cases for sub-queries such as:
      SELECT * from EMPLOYEES 
      WHERE SALARY < (SELECT AVG(SALARY) FROM EMPLOYEES)
      ```
+
+     ```
+     WITH sub_comparison AS (
+          SELECT 
+ 		EMP_ID, 
+    	     SALARY, 
+    	     (SELECT MAX(SALARY) FROM EMPLOYEES) AS MAX_SALARY,
+    	     (SELECT AVG(SALARY) FROM EMPLOYEES) AS AVG_SALARY
+ 	FROM EMPLOYEES 
+     )
+     SELECT
+   	     EMP_ID,
+          SALARY,
+          MAX_SALARY,
+          AVG_SALARY,
+          MAX_SALARY - SALARY AS max_difference,
+          SALARY - AVG_SALARY AS mean_difference
+   	FROM sub_comparison;
+     ```
