@@ -17,8 +17,26 @@ The two main concepts of the DB API are:
 - Connection Objects
     - Database connections 
     - To manage transactions
+    - The connect objects has methods: cursor(), commit(), rollback(), close() 
 
 - Cursor Objects
     - To execute Database Queries
     - To scroll through result sets
     - To retrieve results
+
+```
+from dbmocule import connect
+
+# Create a connection object
+connection = connect('database_name','username','password')
+
+## Create a cursor object
+cursor = connection.cursor()
+
+## Execute queries using the cursor object
+cursor.execute("SELECT * FROM my_table")
+result_set = cursor.fetchall()
+
+## Free resourses
+cursor.close()
+```
