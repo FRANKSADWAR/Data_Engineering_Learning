@@ -82,3 +82,9 @@ There are several use cases for sub-queries such as:
 - Filtering in where clauses using aggregate functions
 - Substitute a column
 - Derived tables or table expressions
+
+
+     ```
+     SELECT * from EMPLOYEES 
+     WHERE SALARY < (SELECT AVG(SALARY) FROM EMPLOYEES)
+     ```
