@@ -58,7 +58,19 @@ These are functions that come with the databases by default. Different databases
      - **MySQL - MONTH(), YEAR(), DAY(), DAYOFMONTH(), DAYOFWEEK(), DAYOFYEAR(), WEEK(), MINUTE(), SECOND()**
      - **PostgreSQL - DATEPART('hour', column_name)**
      - Date functions can also be used in arithmetic   i.e ```SELECT DATE_ADD(rescue_date, INTERVAL 3 DAY) FROM pet_rescue;```   
-     - Special registers such as **CURRENT_DATE** and **CURRENT_TIME** also exist.   
+     - Special registers such as **CURRENT_DATE** and **CURRENT_TIME** also exist. 
+       
+     ```
+     SELECT 
+          RESCUEDATE, 
+          DAY(RESCUEDATE), 
+          month(rescuedate), YEAR(RESCUEDATE),
+          DATE_ADD(RESCUEDATE, INTERVAL 3 DAY) AS after_3_days,
+          DATE_SUB(RESCUEDATE, INTERVAL 3 DAY) AS before_3_days,
+          DATEDIFF(CURDATE(), RESCUEDATE) AS days_difference,
+     FROM_DAYS(DATEDIFF(CURRENT_DATE, RESCUEDATE)) AS since_yy_mm_dd
+	FROM PETRESCUE;
+     ```
 - Window Functions
 
 ### Sub-queries
