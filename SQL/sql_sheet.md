@@ -66,17 +66,11 @@ These are functions that come with the databases by default. Different databases
           DAY(RESCUEDATE), 
           month(rescuedate), YEAR(RESCUEDATE),
           DATE_ADD(RESCUEDATE, INTERVAL 3 DAY) AS after_3_days,
+          DATE_ADD(RESCUEDATE, INTERVAL 1 YEAR) AS target_give_date,
           DATE_SUB(RESCUEDATE, INTERVAL 3 DAY) AS before_3_days,
           DATEDIFF(CURDATE(), RESCUEDATE) AS days_difference,
      FROM_DAYS(DATEDIFF(CURRENT_DATE, RESCUEDATE)) AS since_yy_mm_dd
 	FROM PETRESCUE;
-     ```
-
-     ```
-     SELECT 
-	ID,
-     DATE_ADD(RESCUEDATE, INTERVAL 1 YEAR) AS target_date
-	FROM PETRESCUE
      ```
 
 - Window Functions
