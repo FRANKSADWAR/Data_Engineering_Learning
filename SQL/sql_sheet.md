@@ -121,3 +121,15 @@ There are several use cases for sub-queries such as:
    	FROM sub_comparison;
      ```
 
+3. We can use sub-queries for derived tables. For example, get the average salary of the top 5 highest earners in the company.
+
+     ```
+     SELECT 
+	AVG(SALARY)
+     FROM (
+        SELECT 
+          SALARY 
+          FROM EMPLOYEES ORDER BY SALARY DESC LIMIT 5
+    ) AS SALARY_TABLE;
+     ```
+
