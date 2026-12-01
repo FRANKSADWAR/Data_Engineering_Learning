@@ -84,10 +84,23 @@ There are several use cases for sub-queries such as:
 - Derived tables or table expressions
 
 
+1. We can use sub-queries for filtering 
      ```
      SELECT * from EMPLOYEES 
      WHERE SALARY < (SELECT AVG(SALARY) FROM EMPLOYEES)
      ```
+     Another example is:
+
+     ```
+     SELECT 
+          F_NAME, 
+          L_NAME
+          FROM EMPLOYEES 
+     WHERE B_DATE = (SELECT MIN(B_DATE) FROM EMPLOYEES);
+     ```
+
+2. We can also use a sub-query when we need to add another column, and even use it for comparison purposes:
+
 
      ```
      WITH sub_comparison AS (
@@ -107,3 +120,4 @@ There are several use cases for sub-queries such as:
           SALARY - AVG_SALARY AS mean_difference
    	FROM sub_comparison;
      ```
+
