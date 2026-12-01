@@ -39,4 +39,5 @@ result_set = cursor.fetchall()
 
 ## Free resourses
 cursor.close()
+connection.close()
 ```
