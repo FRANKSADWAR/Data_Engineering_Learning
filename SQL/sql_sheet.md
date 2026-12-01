@@ -73,8 +73,12 @@ These are functions that come with the databases by default. Different databases
      ```
 
      ```
-     SELECT
-          
+     SELECT 
+	ID,
+     DATE_ADD(RESCUEDATE, INTERVAL 1 YEAR) AS target_date
+	FROM PETRESCUE
+     ```
+
 - Window Functions
 
 ### Sub-queries
