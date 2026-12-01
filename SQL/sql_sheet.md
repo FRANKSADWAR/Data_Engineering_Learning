@@ -73,7 +73,6 @@ These are functions that come with the databases by default. Different databases
 	FROM PETRESCUE;
      ```
 
-- Window Functions
 
 ### Sub-queries
 Is basically a query inside another query.
@@ -146,4 +145,13 @@ There are several use cases for sub-queries such as:
           EMPLOYEES
           WHERE (DATEDIFF(CURRENT_DATE, B_DATE) / 365) > 
      (SELECT AVG((DATEDIFF(CURRENT_DATE, B_DATE) / 365)) AS average_age FROM EMPLOYEES)
+     ```
+5. We can also use sub-queries to create a column, just like a window function would do.
+
+     ```
+     SELECT 
+	     JOBS_ID,
+          YEAR(FROM_DAYS(DATEDIFF(CURRENT_DATE, START_DATE))) AS years_of_service,
+          (SELECT AVG(YEAR(FROM_DAYS(DATEDIFF(CURRENT_DATE, START_DATE)))) FROM JOB_HISTORY)
+     FROM JOB_HISTORY;
      ```
