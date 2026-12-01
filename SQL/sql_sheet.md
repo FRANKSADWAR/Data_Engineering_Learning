@@ -133,3 +133,17 @@ There are several use cases for sub-queries such as:
     ) AS SALARY_TABLE;
      ```
 
+4. Find the employees whose age is older than the average age of all employees.
+
+     ```
+     SELECT 
+	     F_NAME,
+          L_NAME,
+          SALARY,
+          (DATEDIFF(CURRENT_DATE, B_DATE) / 365) AS computed_years,
+          YEAR(FROM_DAYS(DATEDIFF(CURRENT_DATE, B_DATE))) AS  years
+     FROM
+          EMPLOYEES
+          WHERE (DATEDIFF(CURRENT_DATE, B_DATE) / 365) > 
+     (SELECT AVG((DATEDIFF(CURRENT_DATE, B_DATE) / 365)) AS average_age FROM EMPLOYEES)
+     ```
