@@ -59,7 +59,7 @@ These are functions that come with the databases by default. Different databases
      - **PostgreSQL - DATEPART('hour', column_name)**
      - Date functions can also be used in arithmetic   i.e ```SELECT DATE_ADD(rescue_date, INTERVAL 3 DAY) FROM pet_rescue;```   
      - Special registers such as **CURRENT_DATE** and **CURRENT_TIME** also exist. 
-       
+
      ```
      SELECT 
           RESCUEDATE, 
@@ -71,6 +71,10 @@ These are functions that come with the databases by default. Different databases
      FROM_DAYS(DATEDIFF(CURRENT_DATE, RESCUEDATE)) AS since_yy_mm_dd
 	FROM PETRESCUE;
      ```
+
+     ```
+     SELECT
+          
 - Window Functions
 
 ### Sub-queries
