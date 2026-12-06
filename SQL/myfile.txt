@@ -1,0 +1,3 @@
+list(range(1,10000))
+
+## Writes all statements in the cell to myfile.txt
