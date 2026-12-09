@@ -41,3 +41,10 @@ result_set = cursor.fetchall()
 cursor.close()
 connection.close()
 ```
+
+
+## Connecting to databases using IBM_db API
+Provides Python functions for accessing and amanipulating data in an IBM data server Database.
+
+It uses the IBM Data Server Driver for ODBC and CLI APIs to connect to IBM DB2 and INformix.
+
