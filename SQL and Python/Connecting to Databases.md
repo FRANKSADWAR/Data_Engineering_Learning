@@ -48,3 +48,25 @@ Provides Python functions for accessing and amanipulating data in an IBM data se
 
 It uses the IBM Data Server Driver for ODBC and CLI APIs to connect to IBM DB2 and INformix.
 
+```ibm_db.exec_immediate(), ibdm_db.fetch_both(statement)```
+
+## SQLAlchemy API
+
+### Establisging database Connection
+
+### Connection Pooling - conext manager
+
+### Executing Statements
+
+#### Create table
+
+#### Insert data into the table
+
+#### Update data in the table
+
+#### Fetch data from the table
+
+#### Delete data from the table
+
+#### Using parquet, DuckDB and SQLAlchemy for moving data into the database  (POstgreSQL, MySQL)
+
