@@ -2,3 +2,4 @@ data/
 .vscode/
 db/
 SQL/*.db
+SQLandPython/.env

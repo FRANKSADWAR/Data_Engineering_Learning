@@ -52,21 +52,41 @@ It uses the IBM Data Server Driver for ODBC and CLI APIs to connect to IBM DB2 a
 
 ## SQLAlchemy API
 
-### Establisging database Connection
+### Establishing database Connection
 
 ### Connection Pooling - conext manager
 
 ### Executing Statements
 
-#### Create table
+### Using parquet, DuckDB and SQLAlchemy for moving data into the database  (POstgreSQL, MySQL)
 
-#### Insert data into the table
 
-#### Update data in the table
+### Logging
+Logging is one of the most important aspects of a data engineering project.
 
-#### Fetch data from the table
+Logging allows us to know what is happening, when it is happening and whether it is succeeding, and where it fails.
 
-#### Delete data from the table
+Logging - What happened, records events that happen during the pipeline's execution.
 
-#### Using parquet, DuckDB and SQLAlchemy for moving data into the database  (POstgreSQL, MySQL)
+Monitoring - How is it performing: Measures the health of the pipeline
 
+Alerting - What needs attention ? Sends notifications when something happens i.e failure of a stage/step in the pipeline.
+
+Logging should not be used only where failure is expected, instead it is to be used event when something succeds.
+
+For example:
+
+<table>
+    <thead>
+        <tr>
+            <th>Pipeline Stage</th>
+            <th>What to log</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Database Connection</td>
+            <td>Connection established or failed</td>
+        </tr>
+    </tbody>
+</table>
