@@ -3,3 +3,5 @@ data/
 db/
 SQL/*.db
 SQLandPython/.env
+logs/
+.ipynb_checkpoints/
