@@ -66,11 +66,9 @@ Logging is one of the most important aspects of a data engineering project.
 
 Logging allows us to know what is happening, when it is happening and whether it is succeeding, and where it fails.
 
-Logging - What happened, records events that happen during the pipeline's execution.
-
-Monitoring - How is it performing: Measures the health of the pipeline
-
-Alerting - What needs attention ? Sends notifications when something happens i.e failure of a stage/step in the pipeline.
+- Logging - What happened, records events that happen during the pipeline's execution.
+- Monitoring - How is it performing: Measures the health of the pipeline
+- Alerting - What needs attention ? Sends notifications when something happens i.e failure of a stage/step in the pipeline.
 
 Logging should not be used only where failure is expected, instead it is to be used event when something succeds.
 
@@ -87,6 +85,30 @@ For example:
         <tr>
             <td>Database Connection</td>
             <td>Connection established or failed</td>
+        </tr>
+        <tr>
+            <td>Extraction</td>
+            <td>Table names, rows extracted, duration of time</td>
+        </tr>
+        <tr>
+            <td>Validation</td>
+            <td>Validation results, rejected records</td>
+        </tr>
+        <tr>
+            <td>Parquet writing</td>
+            <td>File path, file size, rows written</td>
+        </tr>
+        <tr>
+            <td>Contabo S3 Object Storage Upload</td>
+            <td>Object name and rows status</td>
+        </tr>
+        <tr>
+            <td>S3 to PostgreSQL loading</td>
+            <td>Rows inserted / updated, duration of time</td>
+        </tr>
+        <tr>
+            <td>Pipeline completion</td>
+            <td>Overall status and total duration</td>
         </tr>
     </tbody>
 </table>
