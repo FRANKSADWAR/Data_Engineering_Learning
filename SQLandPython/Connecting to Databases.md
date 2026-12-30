@@ -72,8 +72,14 @@ SQLAlchemy uses engine to manage connections, connection gives access to executi
 from sqlalchemy import create_engine, text
 
 engine = create_engine("mysql+pymysql://etl_user:password@localhost/erpnext")
+
+query = text(""" SELECT * FROM `tabSales Invoice` WHERE modified >= :last_update_date""")
+
+with engine.connect() as connection:
+    result = connection.execute(query, {"last_update_date": "2026-12-10"})
 ```
 
+Using the text to write the SQL queries, we can also write parameters i.e :last_update_date
 ### Connection Pooling - conext manager
 
 ### Executing Statements
