@@ -51,6 +51,20 @@ It uses the IBM Data Server Driver for ODBC and CLI APIs to connect to IBM DB2 a
 ```ibm_db.exec_immediate(), ibdm_db.fetch_both(statement)```
 
 ## SQLAlchemy API
+SQLAlchemy provides an abstraction around database connectivity, which includes creating a connection, creating a cursor, executing SQL,
+retrieving rows, closing the connection, handling failures and managing multiple connections.
+
+SQLAlchemy itself is not a database driver, it can work with database drivers such as PyMYSQL (MySQL), psycopg2 (POstgreSQL), pyodbc (SQL Server).
+
+We can use SQLAlchemy to write ETL code, but the underlying database changes.
+
+An underlying advantageos using SQLAlchemy is connection pooling. Suppose that we want to extract data from 100 ERPNext tables, using mymysql alone
+could mean establisging a connection for every table, which is inefficient.
+SQLAlchemy can maintain a connection pool. The connection does not get destroyed, but it gets available for another operation.
+
+Connection pooling is very important for ETL / ELT because repeated database connections/TCP have a lot of overhead. Connection pooling allows reusing
+established connections.
+
 
 ### Establishing database Connection
 
