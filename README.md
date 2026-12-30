@@ -46,3 +46,7 @@ The V's of Big Data:
 
 - Data governance is a collection of principles, practices and processes to maintain security, privacy and integrity of data 
 through it's lifecycle.
+
+## ELT Project Basic Structure
+
+MariaDB - SQLAlchemy - Extract - Parquet - ContaboS3/MinIO - Spark/DuckDB - Transformations - PostgreSQL - Metabase

@@ -65,7 +65,8 @@ SQLAlchemy can maintain a connection pool. The connection does not get destroyed
 Connection pooling is very important for ETL / ELT because repeated database connections/TCP have a lot of overhead. Connection pooling allows reusing
 established connections.
 
-SQLAlchemy uses engine to manage connections, connection gives access to executing SQL on the database.
+SQLAlchemy uses engine to manage connections, connection gives access to executing SQL on the database. It will be a database access layer
+inside our ETL/ELT systems, rather than a library for executing SQL code.
 
 ### Creating engine
 ```
@@ -80,12 +81,25 @@ with engine.connect() as connection:
 ```
 
 Using the text to write the SQL queries, we can also write parameters i.e :last_update_date
-### Connection Pooling - conext manager
+
+### Connection Pooling - context manager
+```
+with engine.connect() as connection:
+    connection.execute(query)
+    df.read_sql(query, connection)
+    df.to_parquet()
+```
 
 ### Executing Statements
 
 ### Using parquet, DuckDB and SQLAlchemy for moving data into the database  (POstgreSQL, MySQL)
+PyMYSQL is the driver for connecting to MySQL databases.
 
+SQLAlchemy is the database access/connection management layer.
+
+Pandas handles the data processing and parquet is the storage format.
+
+DuckDB handles moving the data to PostgreSQL into the raw staging layer.
 
 ### Logging
 Logging is one of the most important aspects of a data engineering project.
