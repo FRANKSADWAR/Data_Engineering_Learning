@@ -5,3 +5,6 @@ SQL/*.db
 SQLandPython/.env
 logs/
 .ipynb_checkpoints/
+:memory
+*.duckdb
+*.wal
