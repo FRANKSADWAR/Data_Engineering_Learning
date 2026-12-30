@@ -65,8 +65,14 @@ SQLAlchemy can maintain a connection pool. The connection does not get destroyed
 Connection pooling is very important for ETL / ELT because repeated database connections/TCP have a lot of overhead. Connection pooling allows reusing
 established connections.
 
+SQLAlchemy uses engine to manage connections, connection gives access to executing SQL on the database.
 
-### Establishing database Connection
+### Creating engine
+```
+from sqlalchemy import create_engine, text
+
+engine = create_engine("mysql+pymysql://etl_user:password@localhost/erpnext")
+```
 
 ### Connection Pooling - conext manager
 
