@@ -72,7 +72,8 @@ inside our ETL/ELT systems, rather than a library for executing SQL code.
 ```
 from sqlalchemy import create_engine, text
 
-engine = create_engine("mysql+pymysql://etl_user:password@localhost/erpnext")
+engine = create_engine("mysql+pymysql://etl_user:password@localhost:3306/erpnext_db")
+engine_pg = create_engine("postgresql+psycopg2://dw_user:password@localhost:5432/erp_dw")
 
 query = text(""" SELECT * FROM `tabSales Invoice` WHERE modified >= :last_update_date""")
 
@@ -83,14 +84,21 @@ with engine.connect() as connection:
 Using the text to write the SQL queries, we can also write parameters i.e :last_update_date
 
 ### Connection Pooling - context manager
+engine = create_engine("mysql+pymysql://etl_user:password@localhost:3306/erpnext_db", pool_size=5, max_overflow=10)
+
+
 ```
 with engine.connect() as connection:
     connection.execute(query)
     df.read_sql(query, connection)
-    df.to_parquet()
+    df.to_parquet("file_name.parquet", index=False)
 ```
 
 ### Executing Statements
+Here we present a full example of using sqlalchemy to handle connections and extracting data from a MySQL database
+
+```
+```
 
 ### Using parquet, DuckDB and SQLAlchemy for moving data into the database  (POstgreSQL, MySQL)
 PyMYSQL is the driver for connecting to MySQL databases.
