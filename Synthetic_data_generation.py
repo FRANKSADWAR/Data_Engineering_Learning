@@ -41,4 +41,5 @@ def generate_transaction_for_users(user_id):
 
 if __name__ == "__main__":
     users_example = generate_users_test()
-    users_df = pd.DataFrame(users_example)
+    print(users_example)
+    #users_df = pd.DataFrame(users_example)
